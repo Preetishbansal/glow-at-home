@@ -1,21 +1,24 @@
-\<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-\<urlset xmlns="[http://www.sitemaps.org/schemas/sitemap/0.9](http://www.sitemaps.org/schemas/sitemap/0.9)">
+    <url>
+        <loc>https://www.glowathome.co.in/</loc>
+    </url>
 
-&#x20; \<url>
-&#x20;   \<loc>[https://www.glowathome.co.in/](https://www.glowathome.co.in/)\</loc>
-&#x20;   \<changefreq>monthly\</changefreq>
-&#x20; \</url>
+    <url>
+        <loc>https://www.glowathome.co.in/about.html</loc>
+    </url>
 
-&#x20; \<url>     \<loc>[https://www.glowathome.co.in/about.html](https://www.glowathome.co.in/about.html)\</loc>     \<changefreq>monthly\</changefreq>   \</url>
+    <url>
+        <loc>https://www.glowathome.co.in/services.html</loc>
+    </url>
 
-&#x20; \<url>     \<loc>[https://www.glowathome.co.in/services.html](https://www.glowathome.co.in/services.html)\</loc>     \<changefreq>monthly\</changefreq>   \</url>
+    <url>
+        <loc>https://www.glowathome.co.in/contact.html</loc>
+    </url>
 
-&#x20; \<url>     \<loc>[https://www.glowathome.co.in/contact.html](https://www.glowathome.co.in/contact.html)\</loc>     \<changefreq>monthly\</changefreq>   \</url>
+    <url>
+        <loc>https://www.glowathome.co.in/privacy.html</loc>
+    </url>
 
-&#x20; \<url>
-&#x20;   \<loc>[https://www.glowathome.co.in/privacy.html](https://www.glowathome.co.in/privacy.html)\</loc>
-&#x20;   \<changefreq>monthly\</changefreq>
-&#x20; \</url>
-
-\</urlset>
+</urlset>
