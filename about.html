@@ -16,8 +16,8 @@
   --r:18px;--shadow:0 10px 30px rgba(120,60,70,.12);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Poppins',system-ui,sans-serif;color:var(--text);background:var(--cream);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--text);background:var(--cream);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--rose-d);text-decoration:none}
 ul,ol{list-style:none}
@@ -122,8 +122,8 @@ p{margin-bottom:1rem}
 .copy{border-top:1px solid rgba(255,255,255,.12);text-align:center;padding:1.1rem;font-size:.85rem}
 
 /* whatsapp */
-.wa-float{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.28);z-index:150;animation:pulse 2.2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.wa-float{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.28);z-index:150;transform:translateZ(0);will-change:transform;animation:pulse 2.2s infinite ease-in-out}
+@keyframes pulse{0%,100%{transform:translateZ(0) scale(1)}50%{transform:translateZ(0) scale(1.08)}}
 
 /* reveal */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
@@ -132,26 +132,39 @@ p{margin-bottom:1rem}
 
 /* responsive */
 @media (max-width:960px){
-  .grid3{grid-template-columns:1fr 1fr}.grid4{grid-template-columns:1fr 1fr}
-  .hero-grid,.split,.contact-grid{grid-template-columns:1fr}
-  .hero-img{order:-1}.hero-img img{transform:none}
-  .foot-grid{grid-template-columns:1fr 1fr}.foot-grid>div:first-child{grid-column:1/-1}
-}
-@media (max-width:820px){
   .nav-toggle{display:flex}
-  .menu{position:absolute;left:0;right:0;top:72px;background:var(--cream);flex-direction:column;align-items:stretch;padding:1rem 16px 1.4rem;border-bottom:1px solid #f1ddd8;box-shadow:0 14px 24px rgba(0,0,0,.08);display:none}
+  .menu{position:absolute;left:0;right:0;top:72px;background:var(--cream);flex-direction:column;align-items:stretch;padding:1rem 20px 1.5rem;border-bottom:1px solid #f1ddd8;box-shadow:0 14px 24px rgba(0,0,0,.08);display:none}
   .menu.open{display:flex}
   .menu ul{flex-direction:column;gap:0}
   .menu li a{display:block;padding:.85rem 0;border-bottom:1px solid #f4e4e0}
-  .menu .nav-cta{text-align:center;margin-top:.8rem}
+  .menu .nav-cta{text-align:center;margin-top:1rem;width:100%}
+  .grid3{grid-template-columns:1fr 1fr}
+  .grid3>*:last-child:nth-child(odd){grid-column:1/-1;max-width:480px;justify-self:center;width:100%}
+  .grid4{grid-template-columns:1fr 1fr}
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero-text .lead{margin-inline:auto}
+  .hero-text .cta-row{justify-content:center}
+  .hero-img{order:-1;margin:0 auto}
+  .hero-img img{max-height:420px;width:auto;max-width:100%;margin:0 auto}
+  .split,.contact-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}.foot-grid>div:first-child{grid-column:1/-1}
 }
-@media (max-width:600px){
+@media (max-width:640px){
+  .wrap{width:min(1160px,100% - 24px)}
   .grid3,.grid4,.steps,.foot-grid{grid-template-columns:1fr}
+  .grid3>*:last-child:nth-child(odd){max-width:none}
   .two-img{grid-template-columns:1fr 1fr}
   .info li{flex-direction:column;gap:.1rem}
   .btn{width:100%;text-align:center}.cta-row .btn{flex:1 1 100%}
-  .card-b .btn{width:auto}
-  .brand{font-size:1.3rem}
+  .card-b .btn{width:100%;text-align:center}
+  .brand{font-size:1.25rem}
+  .hero-img img{max-height:340px}
+  .wa-float{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:52px;height:52px}
+}
+@media (max-width:380px){
+  h1{font-size:1.85rem}
+  .hero-img img{max-height:280px}
+  .band{padding:3rem 0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
@@ -191,7 +204,7 @@ p{margin-bottom:1rem}
 
 <section class="section"><div class="wrap split rev">
  <div class="reveal"><p class="eyebrow">Who We Serve</p><h2>Made for busy, beauty-loving people</h2>
-  <p>Working professionals, students, brides-to-be, new mothers and seniors choose us for convenience and comfort. We serve homes across Your City and nearby areas.</p>
+  <p>Working professionals, students, brides-to-be, new mothers and seniors choose us for convenience and comfort. We serve homes across Delhi and nearby areas.</p>
   <ul class="ticks"><li>Brides and bridal parties</li><li>Working women and students</li><li>Families and festive occasions</li></ul>
   <a class="btn btn-ghost" href="services.html">Explore Services</a></div>
  <div class="reveal two-img"><img class="round" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ImZhY2lhbC1za2luLWNhcmUtYXQtaG9tZSI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZkZTdkZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YwYjlhZCIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iciIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y0ZDZjYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2I3NmU3OSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNnKSIvPgo8Y2lyY2xlIGN4PSI2ODAiIGN5PSI5MCIgcj0iMTUwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMTgiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjUyMCIgcj0iMTkwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMTQiLz4KPGNpcmNsZSBjeD0iNDAwIiBjeT0iMzAwIiByPSIxOTAiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zNSIvPjxjaXJjbGUgY3g9IjQwMCIgY3k9IjMwMCIgcj0iMTUwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNTUiLz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3IpIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zMDAgMzAwYzAtODAgNDAtMTMwIDEwMC0xMzBzMTAwIDUwIDEwMCAxMzBjMCA4MC00NSAxNDAtMTAwIDE0MHMtMTAwLTYwLTEwMC0xNDB6Ii8+PHBhdGggZD0iTTM1MCAzMDBxMTUtMTggMzAgME00MjAgMzAwcTE1LTE4IDMwIDBNMzc1IDM3NXEyNSAyMiA1MCAwIi8+PC9nPgoKPGcgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjkiPjxwYXRoIGQ9Ik0xMjAgMTIwbDggMjIgMjIgOC0yMiA4LTggMjItOC0yMi0yMi04IDIyLTh6Ii8+PHBhdGggZD0iTTY2MCA0MzBsNiAxNiAxNiA2LTE2IDYtNiAxNi02LTE2LTE2LTYgMTYtNnoiLz48cGF0aCBkPSJNNjAwIDE1MGw1IDEyIDEyIDUtMTIgNS01IDEyLTUtMTItMTItNSAxMi01eiIvPjwvZz4KPC9zdmc+" alt="Skin care facial service illustration" loading="lazy" width="800" height="600"><img class="round" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ImJyaWRhbC1wYXJ0eS1tYWtldXAtYXJ0aXN0Ij4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmJkM2Q4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZDk4YTljIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjRkNmNjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjc2ZTc5Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSJ1cmwoI2cpIi8+CjxjaXJjbGUgY3g9IjY4MCIgY3k9IjkwIiByPSIxNTAiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xOCIvPjxjaXJjbGUgY3g9IjkwIiBjeT0iNTIwIiByPSIxOTAiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xNCIvPgo8Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjE5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjM1Ii8+PGNpcmNsZSBjeD0iNDAwIiBjeT0iMzAwIiByPSIxNTAiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii41NSIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcikiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMzY1IiB5PSIzNjAiIHdpZHRoPSI3MCIgaGVpZ2h0PSIxMTAiIHJ4PSIxMCIvPjxyZWN0IHg9IjM3NSIgeT0iMjkwIiB3aWR0aD0iNTAiIGhlaWdodD0iNzAiIHJ4PSI2Ii8+PHBhdGggZD0iTTM3NSAyOTBsMTItNzBjNi0yMiAyMC0yMiAyNiAwbDEyIDcwIi8+PC9nPgoKPGcgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjkiPjxwYXRoIGQ9Ik0xMjAgMTIwbDggMjIgMjIgOC0yMiA4LTggMjItOC0yMi0yMi04IDIyLTh6Ii8+PHBhdGggZD0iTTY2MCA0MzBsNiAxNiAxNiA2LTE2IDYtNiAxNi02LTE2LTE2LTYgMTYtNnoiLz48cGF0aCBkPSJNNjAwIDE1MGw1IDEyIDEyIDUtMTIgNS01IDEyLTUtMTItMTItNSAxMi01eiIvPjwvZz4KPC9zdmc+" alt="Bridal makeup illustration" loading="lazy" width="800" height="600"></div></div></section>
@@ -205,8 +218,8 @@ p{margin-bottom:1rem}
   <div><h3>Contact</h3><ul class="plain">
    <li><a href="tel:+919876543210">+91 98765 43210</a></li>
    <li><a href="mailto:hello@glowathome.in">hello@glowathome.in</a></li>
-   <li>Your City, India</li><li>Mon - Sun: 9:00 AM - 8:00 PM</li></ul>
-   <p class="social"><a href="https://www.instagram.com/glowathome" target="_blank" rel="noopener">Instagram</a> <a href="https://www.facebook.com/glowathome" target="_blank" rel="noopener">Facebook</a> <a href="https://www.linkedin.com/company/glowathome" target="_blank" rel="noopener">LinkedIn</a></p></div>
+   <li>Delhi, India</li><li>Mon - Sun: 9:00 AM - 8:00 PM</li></ul>
+   <p class="social"><a href="https://www.instagram.com/glowathome" target="_blank" rel="noopener">Instagram</a> <a href="https://www.facebook.com/glowathome" target="_blank" rel="noopener">Facebook</a></p></div>
  </div>
  <div class="copy">&copy; <span id="yr">2026</span> Glow at Home. All rights reserved.</div>
 </footer>

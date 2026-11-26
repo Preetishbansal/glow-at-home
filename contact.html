@@ -16,8 +16,8 @@
   --r:18px;--shadow:0 10px 30px rgba(120,60,70,.12);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Poppins',system-ui,sans-serif;color:var(--text);background:var(--cream);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--text);background:var(--cream);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--rose-d);text-decoration:none}
 ul,ol{list-style:none}
@@ -122,8 +122,8 @@ p{margin-bottom:1rem}
 .copy{border-top:1px solid rgba(255,255,255,.12);text-align:center;padding:1.1rem;font-size:.85rem}
 
 /* whatsapp */
-.wa-float{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.28);z-index:150;animation:pulse 2.2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.wa-float{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.28);z-index:150;transform:translateZ(0);will-change:transform;animation:pulse 2.2s infinite ease-in-out}
+@keyframes pulse{0%,100%{transform:translateZ(0) scale(1)}50%{transform:translateZ(0) scale(1.08)}}
 
 /* reveal */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
@@ -132,26 +132,39 @@ p{margin-bottom:1rem}
 
 /* responsive */
 @media (max-width:960px){
-  .grid3{grid-template-columns:1fr 1fr}.grid4{grid-template-columns:1fr 1fr}
-  .hero-grid,.split,.contact-grid{grid-template-columns:1fr}
-  .hero-img{order:-1}.hero-img img{transform:none}
-  .foot-grid{grid-template-columns:1fr 1fr}.foot-grid>div:first-child{grid-column:1/-1}
-}
-@media (max-width:820px){
   .nav-toggle{display:flex}
-  .menu{position:absolute;left:0;right:0;top:72px;background:var(--cream);flex-direction:column;align-items:stretch;padding:1rem 16px 1.4rem;border-bottom:1px solid #f1ddd8;box-shadow:0 14px 24px rgba(0,0,0,.08);display:none}
+  .menu{position:absolute;left:0;right:0;top:72px;background:var(--cream);flex-direction:column;align-items:stretch;padding:1rem 20px 1.5rem;border-bottom:1px solid #f1ddd8;box-shadow:0 14px 24px rgba(0,0,0,.08);display:none}
   .menu.open{display:flex}
   .menu ul{flex-direction:column;gap:0}
   .menu li a{display:block;padding:.85rem 0;border-bottom:1px solid #f4e4e0}
-  .menu .nav-cta{text-align:center;margin-top:.8rem}
+  .menu .nav-cta{text-align:center;margin-top:1rem;width:100%}
+  .grid3{grid-template-columns:1fr 1fr}
+  .grid3>*:last-child:nth-child(odd){grid-column:1/-1;max-width:480px;justify-self:center;width:100%}
+  .grid4{grid-template-columns:1fr 1fr}
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero-text .lead{margin-inline:auto}
+  .hero-text .cta-row{justify-content:center}
+  .hero-img{order:-1;margin:0 auto}
+  .hero-img img{max-height:420px;width:auto;max-width:100%;margin:0 auto}
+  .split,.contact-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}.foot-grid>div:first-child{grid-column:1/-1}
 }
-@media (max-width:600px){
+@media (max-width:640px){
+  .wrap{width:min(1160px,100% - 24px)}
   .grid3,.grid4,.steps,.foot-grid{grid-template-columns:1fr}
+  .grid3>*:last-child:nth-child(odd){max-width:none}
   .two-img{grid-template-columns:1fr 1fr}
   .info li{flex-direction:column;gap:.1rem}
   .btn{width:100%;text-align:center}.cta-row .btn{flex:1 1 100%}
-  .card-b .btn{width:auto}
-  .brand{font-size:1.3rem}
+  .card-b .btn{width:100%;text-align:center}
+  .brand{font-size:1.25rem}
+  .hero-img img{max-height:340px}
+  .wa-float{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:52px;height:52px}
+}
+@media (max-width:380px){
+  h1{font-size:1.85rem}
+  .hero-img img{max-height:280px}
+  .band{padding:3rem 0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
@@ -159,7 +172,7 @@ p{margin-bottom:1rem}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
 -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"Glow at Home","description":"Home salon and beauty services: facials, haircuts, makeup, manicure, pedicure and waxing.","url":"https://www.glowathome.in/","telephone":"+919876543210","email":"hello@glowathome.in","address":{"@type":"PostalAddress","addressLocality":"Your City","addressCountry":"IN"},"image":"https://www.glowathome.in/images/glow-at-home-hero-salon.svg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"Glow at Home","description":"Home salon and beauty services: facials, haircuts, makeup, manicure, pedicure and waxing.","url":"https://www.glowathome.in/","telephone":"+919876543210","email":"hello@glowathome.in","address":{"@type":"PostalAddress","addressLocality":"Delhi","addressCountry":"IN"},"image":"https://www.glowathome.in/images/glow-at-home-hero-salon.svg"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -183,7 +196,7 @@ p{margin-bottom:1rem}
    <li><b>Phone</b><a href="tel:+919876543210">+91 98765 43210</a></li>
    <li><b>WhatsApp</b><a href="https://wa.me/919876543210" target="_blank" rel="noopener">Chat with us</a></li>
    <li><b>Email</b><a href="mailto:hello@glowathome.in">hello@glowathome.in</a></li>
-   <li><b>Service Area</b>Your City and nearby areas</li>
+   <li><b>Service Area</b>Delhi and nearby areas</li>
    <li><b>Hours</b>Mon - Sun, 9:00 AM - 8:00 PM</li></ul>
   <div class="two-img"><img class="round" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ImNvbnRhY3QtZ2xvdy1hdC1ob21lLWJvb2tpbmciPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZGU5ZTIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlZWIzYTgiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InIiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmNGQ2Y2MiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNiNzZlNzkiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjZykiLz4KPGNpcmNsZSBjeD0iNjgwIiBjeT0iOTAiIHI9IjE1MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+PGNpcmNsZSBjeD0iOTAiIGN5PSI1MjAiIHI9IjE5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE0Ii8+CjxjaXJjbGUgY3g9IjQwMCIgY3k9IjMwMCIgcj0iMTkwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMzUiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjE1MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjU1Ii8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNyKSIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48ZWxsaXBzZSBjeD0iNDAwIiBjeT0iMzAwIiByeD0iMzQiIHJ5PSI5MiIgdHJhbnNmb3JtPSJyb3RhdGUoLTYwIDQwMCAzMzApIHRyYW5zbGF0ZSgwIC00MCkiLz48ZWxsaXBzZSBjeD0iNDAwIiBjeT0iMzAwIiByeD0iMzQiIHJ5PSI5MiIgdHJhbnNmb3JtPSJyb3RhdGUoLTMwIDQwMCAzMzApIHRyYW5zbGF0ZSgwIC00MCkiLz48ZWxsaXBzZSBjeD0iNDAwIiBjeT0iMzAwIiByeD0iMzQiIHJ5PSI5MiIgdHJhbnNmb3JtPSJyb3RhdGUoMCA0MDAgMzMwKSB0cmFuc2xhdGUoMCAtNDApIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjMwMCIgcng9IjM0IiByeT0iOTIiIHRyYW5zZm9ybT0icm90YXRlKDMwIDQwMCAzMzApIHRyYW5zbGF0ZSgwIC00MCkiLz48ZWxsaXBzZSBjeD0iNDAwIiBjeT0iMzAwIiByeD0iMzQiIHJ5PSI5MiIgdHJhbnNmb3JtPSJyb3RhdGUoNjAgNDAwIDMzMCkgdHJhbnNsYXRlKDAgLTQwKSIvPjxwYXRoIGQ9Ik0zMDAgMzgwYzYwIDQwIDE0MCA0MCAyMDAgMCIvPjwvZz4KCjxnIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii45Ij48cGF0aCBkPSJNMTIwIDEyMGw4IDIyIDIyIDgtMjIgOC04IDIyLTgtMjItMjItOCAyMi04eiIvPjxwYXRoIGQ9Ik02NjAgNDMwbDYgMTYgMTYgNi0xNiA2LTYgMTYtNi0xNi0xNi02IDE2LTZ6Ii8+PHBhdGggZD0iTTYwMCAxNTBsNSAxMiAxMiA1LTEyIDUtNSAxMi01LTEyLTEyLTUgMTItNXoiLz48L2c+Cjwvc3ZnPg==" alt="Lotus illustration for Glow at Home contact page" loading="lazy" width="800" height="600"><img class="round" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ImhhaXItY3V0LXN0eWxpbmctYXQtaG9tZSI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y2ZGNjOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Q5YTM4YyIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iciIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y0ZDZjYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2I3NmU3OSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNnKSIvPgo8Y2lyY2xlIGN4PSI2ODAiIGN5PSI5MCIgcj0iMTUwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMTgiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjUyMCIgcj0iMTkwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMTQiLz4KPGNpcmNsZSBjeD0iNDAwIiBjeT0iMzAwIiByPSIxOTAiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zNSIvPjxjaXJjbGUgY3g9IjQwMCIgY3k9IjMwMCIgcj0iMTUwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNTUiLz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3IpIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjM0MCIgY3k9IjQwMCIgcj0iMzgiLz48Y2lyY2xlIGN4PSI0NjAiIGN5PSI0MDAiIHI9IjM4Ii8+PHBhdGggZD0iTTM1NSAzNjZMNDcwIDE5ME00NDUgMzY2TDMzMCAxOTAiLz48L2c+Cgo8ZyBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOSI+PHBhdGggZD0iTTEyMCAxMjBsOCAyMiAyMiA4LTIyIDgtOCAyMi04LTIyLTIyLTggMjItOHoiLz48cGF0aCBkPSJNNjYwIDQzMGw2IDE2IDE2IDYtMTYgNi02IDE2LTYtMTYtMTYtNiAxNi02eiIvPjxwYXRoIGQ9Ik02MDAgMTUwbDUgMTIgMTIgNS0xMiA1LTUgMTItNS0xMi0xMi01IDEyLTV6Ii8+PC9nPgo8L3N2Zz4=" alt="Hair styling service illustration for booking" loading="lazy" width="800" height="600"></div>
   <p class="mt"><a class="btn btn-ghost" href="tel:+919876543210">Call Now</a></p></div>
@@ -211,8 +224,8 @@ p{margin-bottom:1rem}
   <div><h3>Contact</h3><ul class="plain">
    <li><a href="tel:+919876543210">+91 98765 43210</a></li>
    <li><a href="mailto:hello@glowathome.in">hello@glowathome.in</a></li>
-   <li>Your City, India</li><li>Mon - Sun: 9:00 AM - 8:00 PM</li></ul>
-   <p class="social"><a href="https://www.instagram.com/glowathome" target="_blank" rel="noopener">Instagram</a> <a href="https://www.facebook.com/glowathome" target="_blank" rel="noopener">Facebook</a> <a href="https://www.linkedin.com/company/glowathome" target="_blank" rel="noopener">LinkedIn</a></p></div>
+   <li>Delhi, India</li><li>Mon - Sun: 9:00 AM - 8:00 PM</li></ul>
+   <p class="social"><a href="https://www.instagram.com/glowathome" target="_blank" rel="noopener">Instagram</a> <a href="https://www.facebook.com/glowathome" target="_blank" rel="noopener">Facebook</a></p></div>
  </div>
  <div class="copy">&copy; <span id="yr">2026</span> Glow at Home. All rights reserved.</div>
 </footer>
